@@ -1,6 +1,15 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 2.0.0
+
+  - Miguel Negrón
+    - [ef4e686] Merge pull request #55 from redBorder/improvement/#27293_minio_to_seaweed
+  - manegron
+    - [ef4e686] Merge pull request #55 from redBorder/improvement/#27293_minio_to_seaweed
+    - [88ccf84] Remove X-Forwarded-Proto https
+    - [ea7c66b] Swap minio by seaweed
+
 ## 1.7.2
 
   - Vimesa
