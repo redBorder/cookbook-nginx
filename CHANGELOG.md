@@ -1,6 +1,11 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 3.0.0
+
+  - manegron
+    - [20fb9c4] Move tmp directory to /var/cache/nginx instead of /tmp
+
 ## 2.0.0
 
   - Miguel Negrón
