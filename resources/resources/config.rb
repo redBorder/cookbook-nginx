@@ -1,7 +1,7 @@
 # Cookbook:: nginx
 # Resource:: config
 
-actions :add, :add_http2k, :add_s3, :add_erchef, :add_aioutliers, :add_hub, :add_grr, :configure_certs, :remove_http2k, :remove_aioutliers, :remove_hub, :remove_grr, :remove, :register, :deregister
+actions :add, :add_http2k, :add_s3, :add_erchef, :add_aioutliers, :add_hub, :add_grr, :configure_certs, :remove_http2k, :remove_aioutliers, :remove_hub, :remove_grr, :remove
 default_action :add
 
 attribute :user, kind_of: String, default: 'nginx'
