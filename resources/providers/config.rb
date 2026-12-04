@@ -17,13 +17,19 @@ action :add do
       not_if 'getent passwd nginx'
     end
 
-    %w( /var/www /var/www/cache /var/log/nginx /etc/nginx/ssl /etc/nginx/conf.d ).each do |path|
+    %w( /var/www /var/cache/nginx /var/cache/nginx/proxy_temp /var/cache/nginx/webui /var/log/nginx /etc/nginx/ssl /etc/nginx/conf.d ).each do |path|
       directory path do
         owner user
         group user
         mode '0755'
         action :create
       end
+    end
+
+    # SELinux: /var/cache/nginx must be httpd_cache_t so nginx can write temp and cache files
+    execute 'restorecon_nginx_cache' do
+      command 'restorecon -R /var/cache/nginx'
+      only_if 'selinuxenabled && [ -n "$(restorecon -Rnv /var/cache/nginx)" ]'
     end
 
     # generate nginx config
