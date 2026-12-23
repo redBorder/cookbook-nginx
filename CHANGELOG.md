@@ -1,6 +1,15 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.0.0
+
+  - Miguel Negrón
+    - [a6bf990] Merge pull request #57 from redBorder/improvement/#27292_remove_consul
+  - manegron
+    - [a6bf990] Merge pull request #57 from redBorder/improvement/#27292_remove_consul
+    - [6f1039a] Merge branch 'development' into improvement/#27292_remove_consul
+    - [d6bb5be] Remove consul dependencies
+
 ## 3.0.0
 
   - manegron
