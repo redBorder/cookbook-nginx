@@ -1,6 +1,17 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.0.1
+
+  - Miguel Negrón
+    - [63d73ea] Merge pull request #59 from redBorder/bugfix/optional_data_bag_item_decrypt
+    - [a92aa24] Merge pull request #58 from redBorder/improvement/optional_data_bag_items
+  - manegron
+    - [63d73ea] Merge pull request #59 from redBorder/bugfix/optional_data_bag_item_decrypt
+    - [69ac942] Decrypt optional data bag items inside optional_data_bag_item
+    - [a92aa24] Merge pull request #58 from redBorder/improvement/optional_data_bag_items
+    - [997f788] Load optional data bag items without misleading errors
+
 ## 4.0.0
 
   - Miguel Negrón
