@@ -84,12 +84,15 @@ module Nginx
     # Chef's data_bag_item logs an ERROR for any failure before it raises, also
     # when an optional item just does not exist, so every chef-client run showed
     # misleading errors. Other failures (no permission, server down) are still
-    # logged as an error, and also return nil, as before.
+    # logged as an error, and also return nil, as before. An encrypted item is
+    # decrypted here, so a wrong secret is logged and returns nil too.
     def optional_data_bag_item(bag, item)
       loaded = Chef::DataBagItem.load(bag, item) # rubocop:disable Chef/Modernize/DatabagHelpers
       return loaded unless encrypted?(loaded.raw_data)
 
-      data_bag_item(bag, item)
+      decrypted = data_bag_item(bag, item)
+      decrypted.to_hash
+      decrypted
     rescue Net::HTTPClientException => e
       return if e.response&.code == '404'
 
