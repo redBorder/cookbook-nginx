@@ -1,6 +1,14 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.0.2
+
+  - Miguel Negrón
+    - [0cc1622] Merge pull request #60 from redBorder/improvement/restart_on_failure
+  - manegron
+    - [0cc1622] Merge pull request #60 from redBorder/improvement/restart_on_failure
+    - [7a9b3cb] Restart nginx when it dies
+
 ## 4.0.1
 
   - Miguel Negrón
