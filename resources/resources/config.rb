@@ -1,7 +1,7 @@
 # Cookbook:: nginx
 # Resource:: config
 
-actions :add, :add_http2k, :add_s3, :add_erchef, :add_aioutliers, :add_hub, :add_grr, :configure_certs, :remove_http2k, :remove_aioutliers, :remove_hub, :remove_grr, :remove
+actions :add, :add_http2k, :add_s3, :add_erchef, :add_aioutliers, :add_hub, :add_grr, :add_rb_reputation, :configure_certs, :remove_http2k, :remove_aioutliers, :remove_hub, :remove_grr, :remove_rb_reputation, :remove
 default_action :add
 
 attribute :user, kind_of: String, default: 'nginx'
@@ -13,6 +13,8 @@ attribute :erchef_hosts, kind_of: Array
 attribute :erchef_port, kind_of: Integer, default: 4443
 attribute :aioutliers_hosts, kind_of: Array
 attribute :aioutliers_port, kind_of: Integer, default: 39091
+attribute :reputation_hosts, kind_of: Array, default: []
+attribute :reputation_port, kind_of: Integer, default: 7777
 attribute :cdomain, kind_of: String, default: 'redborder.cluster'
 attribute :service_name, kind_of: String
 attribute :hub_port, kind_of: Integer, default: 8010
