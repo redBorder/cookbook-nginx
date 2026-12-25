@@ -432,6 +432,50 @@ action :remove_http2k do
   end
 end
 
+action :add_rb_reputation do
+  begin
+    user = new_resource.user
+
+    template '/etc/nginx/conf.d/rb-reputation.conf' do
+      source 'rb-reputation.conf.erb'
+      owner user
+      group user
+      mode '0644'
+      cookbook 'nginx'
+      variables(reputation_hosts: new_resource.reputation_hosts, reputation_port: new_resource.reputation_port)
+      notifies :restart, 'service[nginx]'
+    end
+
+    service 'nginx' do
+      service_name 'nginx'
+      ignore_failure true
+      supports status: true, reload: true, restart: true, enable: true
+      action [:nothing]
+    end
+  rescue => e
+    Chef::Log.error(e.message)
+  end
+end
+
+action :remove_rb_reputation do
+  begin
+    service 'nginx' do
+      service_name 'nginx'
+      supports status: true, reload: true, restart: true, start: true, enable: true
+      action :nothing
+    end
+
+    file '/etc/nginx/conf.d/rb-reputation.conf' do
+      action :delete
+      notifies :restart, 'service[nginx]'
+    end
+
+    Chef::Log.info('nginx rb-reputation configuration has been processed')
+  rescue => e
+    Chef::Log.error(e.message)
+  end
+end
+
 action :remove_aioutliers do
   begin
 
