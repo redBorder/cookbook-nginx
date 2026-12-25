@@ -1,6 +1,14 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.0
+
+  - Miguel Negrón
+    - [d6b2476] Merge pull request #61 from redBorder/feature/rb_reputation_server
+  - manegron
+    - [d6b2476] Merge pull request #61 from redBorder/feature/rb_reputation_server
+    - [13299a4] Proxy rb-reputation for the mail gateways
+
 ## 4.0.2
 
   - Miguel Negrón
