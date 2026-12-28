@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.1
+
+  - Miguel Negrón
+    - [78ecf90] Merge pull request #62 from redBorder/feature/sbom
+  - manegron
+    - [78ecf90] Generate the SBOM and the vulnerability report of each release
+
 ## 4.1.0
 
   - Miguel Negrón
