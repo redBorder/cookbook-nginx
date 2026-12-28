@@ -89,6 +89,7 @@ action :configure_certs do
     else
       json_cert = managed_cert(service_name, cdomain)
       ca = manager_ca(cdomain)
+      publish_ca(ca[:crt]) if ca
     end
 
     service 'nginx' do

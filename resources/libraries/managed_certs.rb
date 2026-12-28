@@ -8,6 +8,9 @@ module Nginx
     require 'tempfile'
 
     CA_ITEM = 'redborder_ca'.freeze
+    # Only the certificate of the CA. The sensors read it from here (cookbook rb-common)
+    PUBLIC_BAG = 'rBglobal'.freeze
+    PUBLIC_CA_ITEM = 'manager_ca'.freeze
     CERTS_PATH = '/var/chef/data/data_bag/certs'.freeze
     KNIFE_CONFIG = '/root/.chef/knife.rb'.freeze
     # Only the managers have this file, so the sensors cannot read the key of the CA
@@ -55,6 +58,19 @@ module Nginx
       }
     end
 
+    def publish_ca(crt)
+      return if (load_item(PUBLIC_BAG, PUBLIC_CA_ITEM) || {})['crt'] == crt.to_pem
+
+      Tempfile.create([PUBLIC_CA_ITEM, '.json']) do |file|
+        file.write({ 'id' => PUBLIC_CA_ITEM, 'crt' => crt.to_pem }.to_json)
+        file.flush
+        published = system('knife', 'data', 'bag', 'from', 'file', PUBLIC_BAG, file.path, '-c', KNIFE_CONFIG)
+        Chef::Log.error('The CA of the manager could not be published for the sensors') unless published
+      end
+    rescue => e
+      Chef::Log.error("The CA of the manager could not be published for the sensors: #{e.message}")
+    end
+
     private
 
     def issue_cert(app, names, ca)
@@ -68,11 +84,15 @@ module Nginx
       }
     end
 
-    # nil only if the item does not exist
     def certs_item(id)
+      load_item('certs', id)
+    end
+
+    # nil only if the item does not exist
+    def load_item(bag, id)
       return if Chef::Config[:solo_legacy_mode]
 
-      item = Chef::DataBagItem.load('certs', id) # rubocop:disable Chef/Modernize/DatabagHelpers
+      item = Chef::DataBagItem.load(bag, id) # rubocop:disable Chef/Modernize/DatabagHelpers
       item = item.raw_data if item.respond_to?(:raw_data)
       return item unless item.any? { |_, value| value.is_a?(Hash) && value.key?('encrypted_data') }
 
