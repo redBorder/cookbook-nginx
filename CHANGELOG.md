@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.2
+
+  - Miguel Negrón
+    - [47e3e93] Merge pull request #64 from redBorder/bugfix/#27893_reputation_known_gateways
+  - manegron
+    - [47e3e93] rb-reputation: answer only the registered mail gateways
+
 ## 4.1.1
 
   - Miguel Negrón
