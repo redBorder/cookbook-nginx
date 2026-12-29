@@ -3,7 +3,16 @@
 #######################################################
 
 # rb-reputation only listens in the sync network: this server lets the mail
-# gateways (redborder-mailgateway) query it and sync their reputation cache
+# gateways (redborder-mailgateway) query it and sync their reputation cache.
+# Only the registered gateways: they send their sensor_uuid (X-Sensor-UUID), as
+# they do to http2k
+map $http_x_sensor_uuid $rb_reputation_sensor {
+    default 0;
+<% Array(@reputation_sensors).each do |uuid| -%>
+    "<%= uuid.to_s.gsub(/[^0-9A-Za-z-]/, '') %>" 1;
+<% end -%>
+}
+
 upstream rb-reputation {
 <% @reputation_hosts.each do |reputation_host| -%>
     server <%= reputation_host %>:<%= @reputation_port %> max_fails=3 fail_timeout=10s;
@@ -29,6 +38,9 @@ server {
 
     # Only the read api the gateways use, not the rest of rb-reputation
     location ~ ^/reputation/v1/malware/(query|status|total|incremental)(/|$) {
+        if ($rb_reputation_sensor = 0) {
+            return 403;
+        }
         proxy_pass http://rb-reputation;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;

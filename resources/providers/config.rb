@@ -442,7 +442,8 @@ action :add_rb_reputation do
       group user
       mode '0644'
       cookbook 'nginx'
-      variables(reputation_hosts: new_resource.reputation_hosts, reputation_port: new_resource.reputation_port)
+      variables(reputation_hosts: new_resource.reputation_hosts, reputation_port: new_resource.reputation_port,
+                reputation_sensors: new_resource.reputation_sensors)
       notifies :restart, 'service[nginx]'
     end
 
