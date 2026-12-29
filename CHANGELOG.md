@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.3
+
+  - Miguel Negrón
+    - [78677b9] Merge pull request #65 from redBorder/bugfix/#27912_reputation_empty_sensor_uuid
+  - manegron
+    - [78677b9] Never write an empty or cleaned sensor uuid in the rb-reputation map
+
 ## 4.1.2
 
   - Miguel Negrón
