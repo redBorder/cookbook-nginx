@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.5
+
+  - Miguel Negrón
+    - [10d9a29] Merge pull request #71 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [8b9b7bd] Update the pinned actions to their Node 24 versions
+
 ## 4.1.4
 
   - Miguel Negrón
