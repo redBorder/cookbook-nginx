@@ -15,6 +15,8 @@ attribute :aioutliers_hosts, kind_of: Array
 attribute :aioutliers_port, kind_of: Integer, default: 39091
 attribute :reputation_hosts, kind_of: Array, default: []
 attribute :reputation_port, kind_of: Integer, default: 7777
+# sensor_uuid of the mail gateways allowed to use rb-reputation
+attribute :reputation_sensors, kind_of: Array, default: []
 attribute :cdomain, kind_of: String, default: 'redborder.cluster'
 attribute :service_name, kind_of: String
 attribute :hub_port, kind_of: Integer, default: 8010

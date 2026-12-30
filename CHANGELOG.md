@@ -1,6 +1,41 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.6
+
+  - Miguel Negrón
+    - [03890bf] Merge pull request #72 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [e21eceb] Add the cookbook dependencies and the installed packages to the SBOM
+
+## 4.1.5
+
+  - Miguel Negrón
+    - [10d9a29] Merge pull request #71 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [8b9b7bd] Update the pinned actions to their Node 24 versions
+
+## 4.1.4
+
+  - Miguel Negrón
+    - [8a1b855] Merge pull request #66 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [283df5c] Pin the CI tools and restrict the workflow token
+
+## 4.1.3
+
+  - Miguel Negrón
+    - [78677b9] Merge pull request #65 from redBorder/bugfix/#27912_reputation_empty_sensor_uuid
+  - manegron
+    - [78677b9] Never write an empty or cleaned sensor uuid in the rb-reputation map
+
+## 4.1.2
+
+  - Miguel Negrón
+    - [47e3e93] Merge pull request #64 from redBorder/bugfix/#27893_reputation_known_gateways
+  - manegron
+    - [47e3e93] rb-reputation: answer only the registered mail gateways
+
 ## 4.1.1
 
   - Miguel Negrón
