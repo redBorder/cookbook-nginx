@@ -1,6 +1,14 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.2.0
+
+  - Miguel Negrón
+    - [40805bc] Merge pull request #63 from redBorder/improvement/#27279_harden_TLS_configuration_of_the_http2k_nginxvhost
+  - Juan Soto
+    - [3c090ad] Define a single TLS 1.2/1.3 policy in nginx.conf with only ECDHE AES-GCM and CHACHA20 ciphers
+    - [60c527e] Restart nginx once at the end of the chef-client run instead of once per vhost action
+
 ## 4.1.6
 
   - Miguel Negrón

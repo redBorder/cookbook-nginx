@@ -32,6 +32,8 @@ action :add do
       only_if 'selinuxenabled && [ -n "$(restorecon -Rnv /var/cache/nginx)" ]'
     end
 
+    declare_nginx_service
+
     # generate nginx config
     template '/etc/nginx/nginx.conf' do
       source 'nginx.conf.erb'
@@ -63,7 +65,7 @@ action :add do
       action :nothing
     end
 
-    service 'nginx' do
+    service 'nginx_start' do
       service_name 'nginx'
       ignore_failure true
       supports status: true, reload: true, restart: true, enable: true
@@ -120,11 +122,7 @@ action :add_http2k do
     http2k_hosts = new_resource.http2k_hosts
     http2k_port = new_resource.http2k_port
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     template '/etc/nginx/conf.d/http2k.conf' do
       source 'http2k.conf.erb'
@@ -149,6 +147,8 @@ action :add_s3 do # Only for configure solo
     s3_hosts = new_resource.s3_hosts
     cdomain = get_cdomain
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/s3.conf' do
       source 's3.conf.erb'
       owner user
@@ -157,13 +157,6 @@ action :add_s3 do # Only for configure solo
       cookbook 'nginx'
       variables(s3_hosts: s3_hosts, s3_port: s3_port, cdomain: cdomain)
       notifies :restart, 'service[nginx]'
-    end
-
-    service 'nginx' do
-      service_name 'nginx'
-      ignore_failure true
-      supports status: true, reload: true, restart: true, enable: true
-      action [:nothing]
     end
   rescue => e
     Chef::Log.error(e.message)
@@ -176,6 +169,8 @@ action :add_erchef do
     erchef_hosts = new_resource.erchef_hosts
     erchef_port = new_resource.erchef_port
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/erchef.conf' do
       source 'erchef.conf.erb'
       owner user
@@ -184,13 +179,6 @@ action :add_erchef do
       cookbook 'nginx'
       variables(erchef_hosts: erchef_hosts, erchef_port: erchef_port)
       notifies :restart, 'service[nginx]'
-    end
-
-    service 'nginx' do
-      service_name 'nginx'
-      ignore_failure true
-      supports status: true, reload: true, restart: true, enable: true
-      action [:nothing]
     end
   rescue => e
     Chef::Log.error(e.message)
@@ -203,6 +191,8 @@ action :add_aioutliers do
     aioutliers_hosts = new_resource.aioutliers_hosts
     aioutliers_port = new_resource.aioutliers_port
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/aioutliers.conf' do
       source 'aioutliers.conf.erb'
       owner user
@@ -211,13 +201,6 @@ action :add_aioutliers do
       cookbook 'nginx'
       variables(aioutliers_hosts: aioutliers_hosts, aioutliers_port: aioutliers_port)
       notifies :restart, 'service[nginx]'
-    end
-
-    service 'nginx' do
-      service_name 'nginx'
-      ignore_failure true
-      supports status: true, reload: true, restart: true, enable: true
-      action [:nothing]
     end
   rescue => e
     Chef::Log.error(e.message)
@@ -276,6 +259,8 @@ action :add_hub do
       ]
     end
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/redborder-hub.conf' do
       source 'redborder-hub.conf.erb'
       owner user
@@ -289,12 +274,6 @@ action :add_hub do
         ws_timeout: '70s'
       )
       notifies :restart, 'service[nginx]'
-    end
-
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
     end
 
     Chef::Log.info('nginx redborder-hub configuration has been processed')
@@ -359,6 +338,8 @@ action :add_grr do
       only_if 'command -v semanage && getenforce | grep -qi enforcing'
     end
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/grr.conf' do
       source 'grr.conf.erb'
       owner user
@@ -371,13 +352,6 @@ action :add_grr do
         upstreams: upstream_servers
       )
       notifies :restart, 'service[nginx]'
-    end
-
-    service 'nginx' do
-      service_name 'nginx'
-      ignore_failure true
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
     end
 
     Chef::Log.info('nginx grr configuration has been processed')
@@ -415,11 +389,7 @@ end
 action :remove_http2k do
   begin
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     file '/etc/nginx/conf.d/http2k.conf' do
       action :delete
@@ -436,6 +406,8 @@ action :add_rb_reputation do
   begin
     user = new_resource.user
 
+    declare_nginx_service
+
     template '/etc/nginx/conf.d/rb-reputation.conf' do
       source 'rb-reputation.conf.erb'
       owner user
@@ -446,13 +418,6 @@ action :add_rb_reputation do
                 reputation_sensors: new_resource.reputation_sensors)
       notifies :restart, 'service[nginx]'
     end
-
-    service 'nginx' do
-      service_name 'nginx'
-      ignore_failure true
-      supports status: true, reload: true, restart: true, enable: true
-      action [:nothing]
-    end
   rescue => e
     Chef::Log.error(e.message)
   end
@@ -460,11 +425,7 @@ end
 
 action :remove_rb_reputation do
   begin
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     file '/etc/nginx/conf.d/rb-reputation.conf' do
       action :delete
@@ -480,11 +441,7 @@ end
 action :remove_aioutliers do
   begin
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     file '/etc/nginx/conf.d/aioutliers.conf' do
       action :delete
@@ -500,11 +457,7 @@ end
 action :remove_hub do
   begin
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     file '/etc/nginx/conf.d/redborder-hub.conf' do
       action :delete
@@ -520,11 +473,7 @@ end
 action :remove_grr do
   begin
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, start: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     file '/etc/nginx/conf.d/grr.conf' do
       action :delete
