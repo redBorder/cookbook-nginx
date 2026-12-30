@@ -5,6 +5,20 @@ module Nginx
     require 'base64'
     require 'securerandom'
 
+    # Declares service[nginx] once, in the root run context. A notification is delayed to the end of
+    # the run context of the notified resource: with a service per action nginx was restarted at the
+    # end of each action, and systemd left it stopped (start-limit-hit) when many vhosts changed.
+    # So do not declare a service named 'nginx' in an action that notifies it.
+    def declare_nginx_service
+      with_run_context(:root) do
+        find_resource(:service, 'nginx') do
+          service_name 'nginx'
+          supports status: true, reload: true, restart: true, start: true, enable: true
+          action :nothing
+        end
+      end
+    end
+
     def create_cert(cn)
       # Return a hash with private key and certificate in x509 format
       # Certificates only for s3
