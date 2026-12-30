@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.6
+
+  - Miguel Negrón
+    - [03890bf] Merge pull request #72 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [e21eceb] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 4.1.5
 
   - Miguel Negrón
