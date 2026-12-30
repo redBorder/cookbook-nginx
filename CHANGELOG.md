@@ -1,6 +1,13 @@
 cookbook-nginx CHANGELOG
 ===============
 
+## 4.1.4
+
+  - Miguel Negrón
+    - [8a1b855] Merge pull request #66 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [283df5c] Pin the CI tools and restrict the workflow token
+
 ## 4.1.3
 
   - Miguel Negrón
