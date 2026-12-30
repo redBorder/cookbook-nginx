@@ -23,8 +23,6 @@ server {
     ssl_certificate     <%= @ssl_cert %>;
     ssl_certificate_key <%= @ssl_key %>;
     ssl_session_timeout 10m;
-    ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_prefer_server_ciphers on;
     access_log /var/log/nginx/grr_access.log main;
     error_log  /var/log/nginx/grr_error.log;
 

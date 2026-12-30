@@ -37,6 +37,14 @@ http {
   	gzip_types text/plain text/css application/javascript application/x-javascript text/xml application/xml application/xml+rss text/javascript application/json image/svg+xml;
 	gzip_vary on;
 
+    # TLS policy inherited by every vhost: do not override it in conf.d. ssl_protocols in particular
+    # is taken from the default server of the port (webui), not from the vhost requested by SNI.
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+    # TLS 1.3 suites are not covered by ssl_ciphers
+    ssl_conf_command Ciphersuites TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256;
+    ssl_prefer_server_ciphers on;
+
     proxy_cache_path /var/cache/nginx/webui levels=1:2 keys_zone=webui-cache:50m max_size=5000m inactive=600m use_temp_path=off;
     proxy_temp_path /var/cache/nginx/proxy_temp;
     
