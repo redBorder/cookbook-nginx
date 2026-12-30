@@ -2,6 +2,7 @@
 # Provider:: config
 
 include Nginx::Helper
+include Nginx::ManagedCerts
 
 action :add do
   begin
@@ -82,7 +83,29 @@ action :configure_certs do
     service_name = new_resource.service_name
     cdomain = get_cdomain
 
-    json_cert = nginx_certs(service_name, cdomain)
+    # The GRR agents can have the certificate of grr-adminui installed, so it does not change
+    if service_name == 'grr-adminui'
+      json_cert = nginx_certs(service_name, cdomain)
+    else
+      json_cert = managed_cert(service_name, cdomain)
+      ca = manager_ca(cdomain)
+      publish_ca(ca[:crt]) if ca
+    end
+
+    service 'nginx' do
+      service_name 'nginx'
+      ignore_failure true
+      supports status: true, reload: true, restart: true, enable: true
+      action :nothing
+    end
+
+    file '/etc/nginx/ssl/redborder-ca.crt' do
+      content ca[:crt].to_pem
+      owner user
+      group user
+      mode '0644'
+      action :create
+    end if ca
 
     template "/etc/nginx/ssl/#{service_name}.crt" do
       source 'cert.crt.erb'
@@ -94,6 +117,7 @@ action :configure_certs do
       not_if { json_cert.empty? }
       variables(crt: json_cert["#{service_name}_crt"])
       action :create
+      notifies :restart, 'service[nginx]', :delayed
     end
 
     template "/etc/nginx/ssl/#{service_name}.key" do
@@ -106,6 +130,7 @@ action :configure_certs do
       not_if { json_cert.empty? }
       variables(key: json_cert["#{service_name}_key"])
       action :create
+      notifies :restart, 'service[nginx]', :delayed
     end
 
     Chef::Log.info("Nginx cookbook - Certs for service #{service_name} has been processed")
